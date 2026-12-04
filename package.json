@@ -1,0 +1,16 @@
+{
+  "name": "safeu-withdraw",
+  "private": true,
+  "description": "Withdraw without SafeU: one web page that takes your funds out of SafeU’s contracts with your own wallet.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "node release.mjs",
+    "typecheck": "pnpm -r run typecheck",
+    "test": "pnpm -r run test"
+  }
+}

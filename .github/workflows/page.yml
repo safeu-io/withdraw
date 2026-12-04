@@ -1,0 +1,99 @@
+name: Page
+
+# Builds the withdrawal page from the code in this repository, checks that it is, byte for
+# byte, the page SafeU built and tried with real wallets (its SHA-256 fingerprint is in
+# RELEASE.json), and puts it on GitHub Pages. A build that comes out differently is not
+# published. Publishing waits for the approval of a maintainer (the environment
+# "github-pages"), and afterwards the page that is served is compared with the one built.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: page
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and check the page
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      sha256: ${{ steps.page.outputs.sha256 }}
+    steps:
+      # Actions are pinned to exact commits so a hijacked tag cannot change what runs.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build the page and compare it with the release
+        run: pnpm build
+      - run: pnpm typecheck
+      - run: pnpm test
+      - name: Say what was built
+        id: page
+        run: |
+          sha256=$(cut -d' ' -f1 site/SHA256SUMS.txt)
+          echo "sha256=$sha256" >> "$GITHUB_OUTPUT"
+          {
+            echo "### The withdrawal page"
+            echo
+            echo "Built from this repository at commit \`$GITHUB_SHA\`. Its SHA-256 fingerprint,"
+            echo "the same as in \`RELEASE.json\`:"
+            echo
+            echo '```'
+            cat site/SHA256SUMS.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site
+
+  publish:
+    name: Put the page on GitHub Pages
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: The page that is served is the one just built
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+          EXPECTED: ${{ needs.build.outputs.sha256 }}
+        run: |
+          set -euo pipefail
+          served=""
+          for attempt in 1 2 3 4 5 6 7 8 9 10 11 12; do
+            served=$(curl -sS --fail --location --proto '=https' "$PAGE_URL" | sha256sum | cut -d' ' -f1) || served=""
+            [ "$served" = "$EXPECTED" ] && break
+            sleep 10
+          done
+          if [ "$served" != "$EXPECTED" ]; then
+            echo "$PAGE_URL does not serve the page just built." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          {
+            echo "Now at **$PAGE_URL** with the SHA-256 fingerprint"
+            echo
+            echo '```'
+            echo "$EXPECTED"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

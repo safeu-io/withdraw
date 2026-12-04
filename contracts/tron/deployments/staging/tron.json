@@ -1,0 +1,13 @@
+{
+  "environment": "staging",
+  "admin": "TNhw54nLA9npaJzgFdwG8nTg3kQp9QEA93",
+  "feeRecipient": "TNhw54nLA9npaJzgFdwG8nTg3kQp9QEA93",
+  "attestors": ["TYTrmyN4v7WEFUdHyCM4FKK9FjN3hAvEkm", "TXfJEi11b2Pwm8DHThbJF8BhjYYkMyo7Ms"],
+  "timelockDelay": 600,
+  "timelock": "TNaDibCG1eMy97L26G7z33GhoVVhgnSANT",
+  "registry": "TUpEJ4mBTyea5NXE1yHqvmieRWdDo5JNkR",
+  "forwarderFactory": "TARxHYp7M5xJ9fn3UkU42eJtUyTpETr4PY",
+  "forwarderImplementation": "TAM5BjA2kVsqm2ybyscA8iH7cT1zXi11pb",
+  "accountFactory": "TU4JDGW92VchPx4frPXJ2xFTkWq1msBF4e",
+  "accountImplementation": "TWPGr7BwcW1R6g3c5F2MP2EqWvYqa7CtKy"
+}

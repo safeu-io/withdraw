@@ -1,0 +1,11 @@
+# Libraries and what the build writes
+node_modules/
+dist/
+site/
+*.tsbuildinfo
+
+# Never commit secrets
+.env
+.env.*
+*.pem
+*.key

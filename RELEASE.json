@@ -1,0 +1,9 @@
+{
+  "environment": "staging",
+  "release": "staging-823dd54a9109",
+  "sourceCommit": "823dd54a9109c4ad09653f5f09b685d3a816b312",
+  "page": {
+    "sha256": "0c6081c5086e6d2a492bddf70ff954198f4256a183d6d2fa48abc0dd3ac2675c",
+    "bytes": 168459
+  }
+}

@@ -1,0 +1,220 @@
+:root {
+  --ground: #f6f5f1;
+  --card: #ffffff;
+  --ink: #1b1d1f;
+  --soft: #5b6066;
+  --line: #d9d7d0;
+  --accent: #0b5d4b;
+  --accent-ink: #ffffff;
+  --warn-ground: #fff4d6;
+  --warn-ink: #5c4300;
+  --bad-ground: #fde4e1;
+  --bad-ink: #7a1c12;
+  --good-ground: #dff3ea;
+  --good-ink: #0b4a3b;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #141617;
+    --card: #1d2022;
+    --ink: #eceae4;
+    --soft: #a3a8ad;
+    --line: #34383b;
+    --accent: #58c2a6;
+    --accent-ink: #06231c;
+    --warn-ground: #3a3010;
+    --warn-ink: #f3dc9a;
+    --bad-ground: #40201c;
+    --bad-ink: #f6bdb5;
+    --good-ground: #153a30;
+    --good-ink: #b6ead8;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font:
+    16px/1.5 system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+}
+main {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+h1 {
+  font-size: 1.7rem;
+  line-height: 1.2;
+  margin: 0.5rem 0;
+}
+h2 {
+  font-size: 1.1rem;
+  margin: 0 0 0.5rem;
+}
+p {
+  margin: 0.5rem 0;
+}
+.lead {
+  color: var(--soft);
+}
+section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1rem;
+  margin: 1rem 0;
+}
+.notice,
+.warning,
+.error,
+.busy,
+.done {
+  border-radius: 8px;
+  padding: 0.7rem 0.9rem;
+}
+.notice {
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-weight: 600;
+}
+.warning {
+  background: var(--warn-ground);
+  color: var(--warn-ink);
+}
+.error {
+  background: var(--bad-ground);
+  color: var(--bad-ink);
+}
+.busy {
+  background: var(--card);
+  border: 2px solid var(--accent);
+  color: var(--ink);
+  font-weight: 600;
+}
+.turning {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: 0.6em;
+  vertical-align: -0.15em;
+  border: 2px solid var(--line);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: turning 0.9s linear infinite;
+}
+@keyframes turning {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .turning {
+    animation-duration: 4s;
+  }
+}
+.done {
+  background: var(--good-ground);
+  color: var(--good-ink);
+  font-weight: 600;
+}
+.exact {
+  display: block;
+  font:
+    0.95rem/1.4 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
+  overflow-wrap: anywhere;
+  background: var(--ground);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.4rem 0.6rem;
+  margin: 0.3rem 0 0.6rem;
+}
+.amount {
+  font-size: 1.4rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.found {
+  border-top: 1px solid var(--line);
+  padding: 0.7rem 0;
+}
+.found.picked {
+  border-left: 4px solid var(--accent);
+  padding-left: 0.7rem;
+}
+button {
+  font: inherit;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  padding: 0.55rem 0.9rem;
+  cursor: pointer;
+}
+button.main,
+button.chosen {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+button:disabled,
+input:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+button:focus-visible,
+input:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+label {
+  display: block;
+  margin: 0.7rem 0 0.25rem;
+  font-weight: 600;
+}
+input {
+  width: 100%;
+  font:
+    1rem/1.4 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
+  padding: 0.55rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--ground);
+  color: var(--ink);
+  margin-bottom: 0.6rem;
+}
+ol {
+  margin: 0.3rem 0 0.6rem;
+  padding-left: 1.3rem;
+}
+a {
+  color: var(--accent);
+}
+footer {
+  color: var(--soft);
+  font-size: 0.9rem;
+  margin-top: 2rem;
+}

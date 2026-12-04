@@ -1,0 +1,29 @@
+{
+  "name": "@scfu/chains",
+  "version": "0.0.0",
+  "private": true,
+  "description": "SCFU network and stablecoin registry: the single source of truth for supported chains and tokens.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@noble/hashes": "catalog:",
+    "@scure/base": "catalog:",
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

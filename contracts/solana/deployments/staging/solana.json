@@ -1,0 +1,11 @@
+{
+  "environment": "staging",
+  "programId": "HgQWutzPT6QhpNRpLCmqGiBsx7VMTW3tLCAx7RvFEMW8",
+  "adminMultisig": "GzAUNokHCth5WaUcJXDjTJt9srNSSQ51JyREcGnAvRQq",
+  "admin": "HAkcjbdjGJ6gRrhA4tdUobjtRTkygi9uuwJ9wKD4J85Z",
+  "guardian": "HAkcjbdjGJ6gRrhA4tdUobjtRTkygi9uuwJ9wKD4J85Z",
+  "feeRecipient": "HAkcjbdjGJ6gRrhA4tdUobjtRTkygi9uuwJ9wKD4J85Z",
+  "attestor": "5yFmLfekXb2FBscd6uNshYJobHF4BUd9iZsskRkfxsVX",
+  "standbyAttestor": "Axn9Vp4PPGW2BeV9uS4B7CeMcyiaVvLiGCnVojWzH1ag",
+  "activationDelay": 600
+}

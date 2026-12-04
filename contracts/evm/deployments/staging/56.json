@@ -1,0 +1,21 @@
+{
+  "account": "0xC094D345FB9d29e1e9eB214c19E9e8864aA20dA4",
+  "admin": "0x3a4590F31D1d94Cead0Bf364789a633DDbAAe11d",
+  "adminOwners": [
+    "0x5e8Ef48851c65Bd13d5156cBB090F8A7aa49bD7A",
+    "0x8B87BE93859F134989AA45FcbB4030b6088AD398"
+  ],
+  "adminThreshold": 2,
+  "attestors": [
+    "0xF6Bdf2566daF51539AB4cC0115F41d76cF8088E1",
+    "0xeDEFa670C4Bc934524d38664adA037D85be13d7d"
+  ],
+  "chainId": 56,
+  "environment": "staging",
+  "factory": "0xE524057d00cf8BE242Faa918b8f7650D12eA3E62",
+  "feeRecipient": "0x3a4590F31D1d94Cead0Bf364789a633DDbAAe11d",
+  "implementation": "0x3B76Db8A7C0e4f9f0e0FdeA5D62bA221Ca716894",
+  "registry": "0xbD9339224DFF7C88E8Ebefabe97Bd86D63c746c9",
+  "timelock": "0x94c65C6a4eef73A90185B579F75B821f019ea7e6",
+  "timelockDelay": 600
+}
