@@ -54,8 +54,34 @@ pnpm build
 ```
 
 `pnpm build` builds the page and stops with an error unless it has the fingerprint in
-`RELEASE.json`; the page is then in `site/index.html`. It needs Node.js 22 and nothing else.
+`RELEASE.json`; the page is then in `site/index.html` (and, for IPFS, in `ipfs/page.car`). It needs Node.js 22 and nothing else.
 `pnpm test` runs the tests that need only this repository.
+
+## The copy on IPFS
+
+The page is also kept on IPFS, a network where a file is found by an address worked out from
+its bytes instead of by the name of a server. Whoever holds the page can serve it there, and
+whoever fetches it can check that it is the right one. That copy depends neither on GitHub nor
+on any site of SafeU's.
+
+- **Its address** is in [`RELEASE.json`](RELEASE.json) as `page.ipfs` (it starts with `bafy`).
+  It follows from the page's bytes alone, so every release has its own, and nobody can put
+  another page under it. `pnpm build` works it out again ([`ipfs.mjs`](ipfs.mjs)) and stops if
+  it is not the one in `RELEASE.json`.
+- **In a browser:** `https://<address>.ipfs.inbrowser.link/`. That is the IPFS project's
+  reader: it fetches the page and checks it against the address inside your browser. Use an
+  address of this form, with the IPFS address in front, and not one that ends in
+  `/ipfs/<address>`: only then do your browser and your wallet keep this page apart from
+  every other page the same reader shows.
+- **With IPFS software of your own** (IPFS Desktop, Kubo): `ipfs://<address>`.
+- **To help keep it there:** `ipfs pin add <address>`. Without anybody else: `pnpm build`,
+  then `ipfs dag import ipfs/page.car`.
+- **To check a copy from IPFS** like any other copy: its `index.html` must have the SHA-256
+  fingerprint of `RELEASE.json`.
+
+Readers for IPFS ("gateways") are run by others. They come and go, and several refuse to
+show web pages at all. When none works, the page at its normal address and a saved copy are
+the same file.
 
 ## What is in this repository
 
@@ -66,7 +92,8 @@ pnpm build
 | `packages/core` | SafeU's address and message formats: how a receive address follows from your key, and the exact messages the contracts check |
 | `contracts/*/deployments` | Where SafeU's contracts are on each network; the build fixes these addresses into the page |
 | `contracts/interfaces` | The interfaces (ABIs) of SafeU's contracts on the Ethereum-type networks and on Tron |
-| `RELEASE.json` | The release: its name, the commit of SafeU's own repository it was made from, and the page's fingerprint |
+| `RELEASE.json` | The release: its name, the commit of SafeU's own repository it was made from, the page's fingerprint and its address on IPFS |
+| `release.mjs`, `ipfs.mjs` | What `pnpm build` runs: builds the page, holds it against `RELEASE.json`, and works out its address on IPFS |
 
 The networks: Ethereum, BNB Chain, Base, Arbitrum, Tron and Solana, with USDT and USDC.
 

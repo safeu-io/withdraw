@@ -1,9 +1,10 @@
 {
   "environment": "staging",
-  "release": "staging-823dd54a9109",
-  "sourceCommit": "823dd54a9109c4ad09653f5f09b685d3a816b312",
+  "release": "staging-0f685e09c1ee",
+  "sourceCommit": "0f685e09c1ee1939beb91229324cef637c968a9e",
   "page": {
-    "sha256": "0c6081c5086e6d2a492bddf70ff954198f4256a183d6d2fa48abc0dd3ac2675c",
-    "bytes": 168459
+    "sha256": "1d0df3c6616ed170fb320b994bba9e2aa202948a5994ea6f24d7f66f406b8a1a",
+    "bytes": 168459,
+    "ipfs": "bafybeihep26xb4hk6xs45bfbqg7daid6eya6i5qpkzj5q3wl35lyrkhxem"
   }
 }

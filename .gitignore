@@ -2,6 +2,7 @@
 node_modules/
 dist/
 site/
+ipfs/
 *.tsbuildinfo
 
 # Never commit secrets
